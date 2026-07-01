@@ -189,10 +189,24 @@
             font-size: 0.9rem;
             white-space: pre-line;
         }
+
+        /* Spezifisch für die Link-Zentrale im M11 */
+        .link-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        .link-card:active {
+            border-color: var(--accent-color);
+        }
     </style>
 </head>
 <body>
 
+    <!-- DASHBOARD -->
     <div id="dashboard">
         <header>
             <h1>FJ MULTI-TOOL v2.0</h1>
@@ -231,6 +245,7 @@
         </div>
     </div>
 
+    <!-- M01: LADUNGSSICHERUNG -->
     <div id="m1" class="view">
         <div class="view-header">
             <div class="view-title">M01: Ladungssicherung</div>
@@ -248,6 +263,58 @@
         <div id="m1-result" class="result-box">Ergebnis erscheint hier...</div>
     </div>
 
+    <!-- M11: OWiG- & BUẞGELDKATALOG -->
+    <div id="m11" class="view">
+        <div class="view-header">
+            <div class="view-title">M11: OWiG-Katalog</div>
+            <button class="back-btn" onclick="closeModul()">ZURÜCK</button>
+        </div>
+        
+        <p style="color: var(--muted-text); font-size: 0.85rem; margin-bottom: 15px; line-height: 1.4;">
+            Direktlinks zu den offiziellen, tagesaktuellen Verordnungen und Gesetzen für den Einsatzfall.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Link 1: Bußgeldkatalog -->
+            <a href="https://www.bussgeldkatalog.org/" target="_blank" style="text-decoration: none;">
+                <div class="link-card" style="border-color: var(--accent-color);">
+                    <strong style="color: var(--accent-color); display: block; margin-bottom: 5px;">➔ Aktueller Bußgeldkatalog (Online)</strong>
+                    <span style="font-size: 0.75rem; color: var(--text-color);">Geschwindigkeit, Abstand, Alkohol & Handy-Verstöße direkt abfragen.</span>
+                </div>
+            </a>
+
+            <!-- Link 2: Das offizielle OWiG -->
+            <a href="https://www.gesetze-im-internet.de/owig_1968/BJNR004810968.html" target="_blank" style="text-decoration: none;">
+                <div class="link-card">
+                    <strong style="color: white; display: block; margin-bottom: 5px;">➔ Gesetz über Ordnungswidrigkeiten (OWiG)</strong>
+                    <span style="font-size: 0.75rem; color: var(--muted-text);">Volltext des Gesetzes. Wichtig für Verwarnungsgeld (§ 56) und Bußgeldverfahren.</span>
+                </div>
+            </a>
+
+            <!-- Link 3: StVO Volltext -->
+            <a href="https://www.gesetze-im-internet.de/stvo_2013/BJNR036710013.html" target="_blank" style="text-decoration: none;">
+                <div class="link-card">
+                    <strong style="color: white; display: block; margin-bottom: 5px;">➔ Straßenverkehrs-Ordnung (StVO)</strong>
+                    <span style="font-size: 0.75rem; color: var(--muted-text);">Rechtliche Grundlage für Verkehrsregeln im öffentlichen Raum und Liegenschaften.</span>
+                </div>
+            </a>
+
+            <!-- Link 4: Soldatengesetz -->
+            <a href="https://www.gesetze-im-internet.de/sg/BJNR001140956.html" target="_blank" style="text-decoration: none;">
+                <div class="link-card">
+                    <strong style="color: white; display: block; margin-bottom: 5px;">➔ Soldatengesetz (SG) - Volltext</strong>
+                    <span style="font-size: 0.75rem; color: var(--muted-text);">Zur Prüfung von Dienstvergehen (§ 23 SG) bei Verstößen von Soldaten im Dienst.</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="result-box" style="margin-top: 15px; font-size: 0.8rem;">
+            <strong>Militärischer Hinweis:</strong>
+            Ordnungswidrigkeiten von Soldaten im Dienst können parallel als Dienstvergehen gem. § 23 Abs. 1 SG geahndet werden. Bei Gefahr im Verzug oder Identitätsfeststellung gelten die Befugnisse des UZwGBw.
+        </div>
+    </div>
+
+    <!-- PLATZHALTER FÜR DIE RESTLICHEN MODULE -->
     <div id="placeholder-view" class="view">
         <div class="view-header">
             <div class="view-title" id="placeholder-title">Modul</div>
@@ -289,4 +356,3 @@
     </script>
 </body>
 </html>
-
