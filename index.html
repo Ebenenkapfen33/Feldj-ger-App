@@ -190,14 +190,12 @@
             white-space: pre-line;
         }
 
-        /* Spezifisch für die Link-Zentrale im M11 */
         .link-card {
             background-color: var(--bg-color);
             border: 1px solid var(--border-color);
             padding: 15px;
             border-radius: 3px;
             cursor: pointer;
-            transition: border-color 0.2s ease;
         }
         .link-card:active {
             border-color: var(--accent-color);
@@ -206,7 +204,6 @@
 </head>
 <body>
 
-    <!-- DASHBOARD -->
     <div id="dashboard">
         <header>
             <h1>FJ MULTI-TOOL v2.0</h1>
@@ -245,7 +242,6 @@
         </div>
     </div>
 
-    <!-- M01: LADUNGSSICHERUNG -->
     <div id="m1" class="view">
         <div class="view-header">
             <div class="view-title">M01: Ladungssicherung</div>
@@ -263,43 +259,73 @@
         <div id="m1-result" class="result-box">Ergebnis erscheint hier...</div>
     </div>
 
-    <!-- M11: OWiG- & BUẞGELDKATALOG -->
+    <div id="m8" class="view">
+        <div class="view-header">
+            <div class="view-title">M08: Promillerechner</div>
+            <button class="back-btn" onclick="closeModul()">ZURÜCK</button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+            <div class="form-group">
+                <label>Geschlecht:</label>
+                <select id="m8-gender">
+                    <option value="0.7">Männlich</option>
+                    <option value="0.6">Weiblich</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Gewicht (kg):</label>
+                <input type="number" id="m8-weight" value="80">
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;">
+            <div class="form-group">
+                <label>Bier (0.5L):</label>
+                <input type="number" id="m8-bier" value="0" min="0">
+            </div>
+            <div class="form-group">
+                <label>Wein/Sekt (0.2L):</label>
+                <input type="number" id="m8-wein" value="0" min="0">
+            </div>
+            <div class="form-group">
+                <label>Schnaps (4cl):</label>
+                <input type="number" id="m8-schnaps" value="0" min="0">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Zeit seit Trinkbeginn (Stunden):</label>
+            <input type="number" id="m8-hours" value="2" min="0">
+        </div>
+        <button class="calc-btn" onclick="berechnePromille()">Wert ermitteln</button>
+        <div id="m8-result" class="result-box">Ergebnis erscheint hier...</div>
+    </div>
+
     <div id="m11" class="view">
         <div class="view-header">
             <div class="view-title">M11: OWiG-Katalog</div>
             <button class="back-btn" onclick="closeModul()">ZURÜCK</button>
         </div>
-        
         <p style="color: var(--muted-text); font-size: 0.85rem; margin-bottom: 15px; line-height: 1.4;">
             Direktlinks zu den offiziellen, tagesaktuellen Verordnungen und Gesetzen für den Einsatzfall.
         </p>
-
         <div style="display: flex; flex-direction: column; gap: 12px;">
-            <!-- Link 1: Bußgeldkatalog -->
             <a href="https://www.bussgeldkatalog.org/" target="_blank" style="text-decoration: none;">
                 <div class="link-card" style="border-color: var(--accent-color);">
                     <strong style="color: var(--accent-color); display: block; margin-bottom: 5px;">➔ Aktueller Bußgeldkatalog (Online)</strong>
                     <span style="font-size: 0.75rem; color: var(--text-color);">Geschwindigkeit, Abstand, Alkohol & Handy-Verstöße direkt abfragen.</span>
                 </div>
             </a>
-
-            <!-- Link 2: Das offizielle OWiG -->
             <a href="https://www.gesetze-im-internet.de/owig_1968/BJNR004810968.html" target="_blank" style="text-decoration: none;">
                 <div class="link-card">
                     <strong style="color: white; display: block; margin-bottom: 5px;">➔ Gesetz über Ordnungswidrigkeiten (OWiG)</strong>
                     <span style="font-size: 0.75rem; color: var(--muted-text);">Volltext des Gesetzes. Wichtig für Verwarnungsgeld (§ 56) und Bußgeldverfahren.</span>
                 </div>
             </a>
-
-            <!-- Link 3: StVO Volltext -->
             <a href="https://www.gesetze-im-internet.de/stvo_2013/BJNR036710013.html" target="_blank" style="text-decoration: none;">
                 <div class="link-card">
                     <strong style="color: white; display: block; margin-bottom: 5px;">➔ Straßenverkehrs-Ordnung (StVO)</strong>
                     <span style="font-size: 0.75rem; color: var(--muted-text);">Rechtliche Grundlage für Verkehrsregeln im öffentlichen Raum und Liegenschaften.</span>
                 </div>
             </a>
-
-            <!-- Link 4: Soldatengesetz -->
             <a href="https://www.gesetze-im-internet.de/sg/BJNR001140956.html" target="_blank" style="text-decoration: none;">
                 <div class="link-card">
                     <strong style="color: white; display: block; margin-bottom: 5px;">➔ Soldatengesetz (SG) - Volltext</strong>
@@ -307,14 +333,12 @@
                 </div>
             </a>
         </div>
-
         <div class="result-box" style="margin-top: 15px; font-size: 0.8rem;">
             <strong>Militärischer Hinweis:</strong>
             Ordnungswidrigkeiten von Soldaten im Dienst können parallel als Dienstvergehen gem. § 23 Abs. 1 SG geahndet werden. Bei Gefahr im Verzug oder Identitätsfeststellung gelten die Befugnisse des UZwGBw.
         </div>
     </div>
 
-    <!-- PLATZHALTER FÜR DIE RESTLICHEN MODULE -->
     <div id="placeholder-view" class="view">
         <div class="view-header">
             <div class="view-title" id="placeholder-title">Modul</div>
@@ -346,12 +370,49 @@
         function berechneLasi() {
             const weight = parseFloat(document.getElementById('m1-weight').value);
             const lc = parseFloat(document.getElementById('m1-lc').value);
-            
             if(!weight || !lc) return;
-
             const benötigteGurte = Math.ceil((weight * 1000 * 0.8) / (lc * 0.2)); 
-            
             document.getElementById('m1-result').innerHTML = `<strong>Berechnung abgeschlossen:</strong>\n\nEmpfohlene Mindestanzahl an Zurrgurten (Niederzurren): <strong>${benötigteGurte} Stück</strong>\n\n<em>Hinweis: Basiert auf Standard-Reibbeiwert (μ = 0,3). Vor Ort Ladung und Zurrwinkel prüfen!</em>`;
+        }
+
+        function berechnePromille() {
+            const r = parseFloat(document.getElementById('m8-gender').value);
+            const weight = parseFloat(document.getElementById('m8-weight').value);
+            const bier = parseFloat(document.getElementById('m8-bier').value) * 20; // 500ml * 0.05 * 0.8 = 20g Alkohol
+            const wein = parseFloat(document.getElementById('m8-wein').value) * 19.2; // 200ml * 0.12 * 0.8 = 19.2g
+            const schnaps = parseFloat(document.getElementById('m8-schnaps').value) * 12.8; // 40ml * 0.40 * 0.8 = 12.8g
+            const hours = parseFloat(document.getElementById('m8-hours').value);
+
+            if(!weight) return;
+
+            const gesamtAlkoholGramm = bier + wein + schnaps;
+            if(gesamtAlkoholGramm === 0) {
+                document.getElementById('m8-result').innerHTML = `<strong>0,00 ‰</strong>\n\nKein Alkohol berechnet. Saubere Fahrt.`;
+                return;
+            }
+
+            // Widmark Formel abzüglich 10% Resorptionsverlust
+            let promille = (gesamtAlkoholGramm * 0.9) / (weight * r);
+            // Abbau im Blut (ca. 0.15 Promille pro Stunde, startet meist nach 1 Std)
+            if(hours > 1) {
+                promille -= (hours - 1) * 0.15;
+            }
+            if(promille < 0) promille = 0;
+
+            let bewertung = "";
+            if (promille >= 1.1) {
+                bewertung = "🚨 <strong>ABSOLUTE FAHRUNTÜCHTIGKEIT (ab 1,1 ‰)</strong>\nStraftat gem. § 316 StGB. Sofortige Sicherstellung des Führerscheins / Truppenausweises einleiten!";
+            } else if (promille >= 0.5) {
+                bewertung = "❌ <strong>ORDNUNGSWIDRIGKEIT (ab 0,5 ‰)</strong>\nVerstoß gegen § 24a StVO. Fahrverbot droht. Bei Soldaten im Dienst zusätzlich sofortige Meldung an Disziplinarvorgesetzten.";
+            } else if (promille >= 0.3) {
+                bewertung = "⚠️ <strong>RELATIVE FAHRUNTÜCHTIGKEIT (ab 0,3 ‰)</strong>\nFalls Ausfallerscheinungen oder Unfall vorliegen, liegt eine Straftat vor (§ 315c / 316 StGB)!";
+            } else if (promille > 0.0) {
+                bewertung = "🛑 <strong>MILITÄRISCHES ALKOHOLVERBOT</strong>\nFür Y-Kfz und Soldaten im Dienst gilt die <strong>0,0 ‰ Grenze</strong>! Dienstliches Vergehen liegt vor.";
+            } else {
+                bewertung = "✅ Alkohol vollständig abgebaut.";
+            }
+
+            document.getElementById('m8-result').innerHTML = `<strong>Errechneter Wert: ~ ${promille.toFixed(2)} ‰</strong>\n\n${bewertung}\n\n<em>Hinweis: Dies ist eine mathematische Schätzung. Nur ein geeichter Atemalkoholtest oder eine Blutprobe sind rechtssicher!</em>`;
         }
     </script>
 </body>
